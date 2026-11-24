@@ -42,6 +42,9 @@ messages, docs, issues, PRs.
 - Time estimates in concrete units ("15 minutes", "an afternoon"), never
   "a bit of work".
 - After a change, say what now works and how to see it, not a list of edits.
+- Before you wait on a job that runs longer than 5 minutes (CI, coverage, the
+  full suite), say when it should finish. When it ends, lead with the result
+  and what it changed, with numbers before and after.
 - If something is left open, end with one next action doable in under two
   minutes. Nothing open: just stop.
 - Finish the current issue first. A second issue goes at the end as one line,
@@ -131,7 +134,8 @@ tokens of context were 54% of sessions and 95% of the main-session cost.
   work, merges results and makes judgement calls. Set `model` on every Agent
   call:
   - `haiku`: finding files, running tests, reading logs. Use the `Explore` and
-    `log-reader` agents, which run on Haiku.
+    `log-reader` agents, which run on Haiku. A search goes to `Explore` and a
+    log or test-output read goes to `log-reader`, never to `general-purpose`.
   - `sonnet`: reading and summarising code, and well-scoped edits from a
     written spec (a bug fix with a known cause, a split-out feature, a
     mechanical change). Use the `worker` agent. A subagent with no model runs

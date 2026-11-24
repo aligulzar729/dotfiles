@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Run with `python3 -B test_hooks.py`. Exits non-zero when a hook decision is wrong."""
+import json
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+HERE = Path(__file__).parent
+
+
+def run(hook, event):
+    return subprocess.run([sys.executable, "-B", str(HERE / hook)], input=json.dumps(event), capture_output=True, text=True).stdout
+
+
+def transcript(*ages):
+    now = datetime.now(timezone.utc)
+    lines = [json.dumps({"type": "user", "timestamp": (now - age).isoformat(), "message": {"content": "prompt"}}) for age in ages]
+    path = Path(tempfile.mkstemp(suffix=".jsonl")[1])
+    path.write_text("\n".join(lines))
+    return str(path)
+
+
+failures = []
+for command, denied in {
+    "cat app/Foo.php": True,
+    "cd x && cat -n src/a.tsx | head": True,
+    "cat <<'EOF' > a.py": False,
+    "cat > a.py": False,
+    "cat README.md": False,
+}.items():
+    if ("deny" in run("read-gate.py", {"tool_input": {"command": command}})) != denied:
+        failures.append(f"read-gate: {command}")
+
+day, now = timedelta(days=1), timedelta(0)
+if "NEW DAY" not in run("session-limit.py", {"transcript_path": transcript(day, now)}):
+    failures.append("session-limit: first prompt of a new day")
+if run("session-limit.py", {"transcript_path": transcript(timedelta(minutes=5), now)}):
+    failures.append("session-limit: fresh session")
+
+print("\n".join(failures) or "ok")
+sys.exit(1 if failures else 0)

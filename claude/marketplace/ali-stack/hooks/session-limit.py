@@ -16,7 +16,7 @@ def parse_time(value):
 
 def main():
     event = json.load(sys.stdin)
-    prompts, context, first, last = 0, 0, None, None
+    prompts, context, first, last, last_prompt = 0, 0, None, None, None
     for entry in entries(event.get("transcript_path")):
         stamp = entry.get("timestamp")
         if stamp and not entry.get("isSidechain"):
@@ -24,6 +24,9 @@ def main():
             last = stamp
         if is_real_prompt(entry):
             prompts += 1
+            if stamp and (datetime.now(timezone.utc) - parse_time(stamp)).total_seconds() > 60:
+                # Skip the prompt this hook fires for, in case it is already in the transcript.
+                last_prompt = stamp
         usage = (entry.get("message") or {}).get("usage") if entry.get("type") == "assistant" else None
         if usage and not entry.get("isSidechain"):
             context = usage.get("input_tokens", 0) + usage.get("cache_read_input_tokens", 0) + usage.get("cache_creation_input_tokens", 0)
@@ -39,6 +42,16 @@ def main():
     if first and parse_time(first).astimezone().date() != now.astimezone().date():
         reasons.append("the session started on an earlier day")
     if not reasons:
+        return
+
+    today = now.astimezone().date()
+    if last_prompt and parse_time(last_prompt).astimezone().date() != today:
+        message = (
+            "NEW DAY IN AN OLD SESSION: " + "; ".join(reasons) + ". "
+            "Do not start on the prompt. Write a handoff with the `handoff` skill, quote the prompt in "
+            "its next step, and tell the user to start a new session."
+        )
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": message}}))
         return
 
     message = (
