@@ -41,7 +41,9 @@ source $ZSH/oh-my-zsh.sh
 unalias artisan 2>/dev/null
 
 
-alias ls='eza'
+# Claude Code's shell sources this file. eza reads `ls -t` as `--time <FIELD>` and fails, so
+# agents get the real ls.
+[[ -z $CLAUDECODE ]] && alias ls='eza'
 alias ll='eza -la'
 alias llh='eza -la --git'
 alias cat='bat'
