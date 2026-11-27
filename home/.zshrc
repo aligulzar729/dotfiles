@@ -100,6 +100,7 @@ rmlogs() {
 }
 
 rmlp() {
+  emulate -L zsh
   local pattern="${1:-laravel}" log_dir="storage/logs" log_file found=0
 
   [[ -d "$log_dir" ]] || { echo "Error: $log_dir does not exist" >&2; return 1; }
@@ -132,6 +133,7 @@ export DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Projects/dotfiles}"
 # and drops it again on uninstall, so a rebuild keeps it and `dots doctor`
 # never reports it as drift. `dots adopt` moves one into the shared Brewfile.
 brew() {
+  emulate -L zsh
   command brew "$@" || return
   local sub="$1" local_file="$HOME/.Brewfile.local" pkg name kind
   local -a files=("$DOTFILES_DIR"/Brewfile(N) "$DOTFILES_DIR"/Brewfile.macos(N) "$local_file"(N))
