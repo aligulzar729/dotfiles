@@ -13,6 +13,7 @@ description: Weekly review of how Claude Code was used. Runs a scan of the sessi
 
 2. Compare the numbers with the limits in `~/.claude/CLAUDE.md` (Usage section): 400k context, 40 prompts, one day per session, subagent model split, file-read rules.
 3. Find the user's corrections from the last 7 days: `grep` the session logs in `~/.claude/projects/*/` for prompts that start with "no", "wrong", "still", "again" or "I said". Read the lines around them. Group the corrections into classes. A class counts when it happened twice.
+   Also count the corrections that came after an approved decision log or plan (`docs/plans/*.md` with `Status: approved`). Sort them with these causes: built differently from the pick, a decision never asked, a misread request, a visual result not checked, an existing pattern ignored, scope, and a new idea from the user. Show the counts next to the last reflect's counts. A cause that does not go down names a `grill` checklist item to add or sharpen.
 4. For each class, propose one edit, strongest first:
    - a check in the repo (lint, type, test): use `/correct`;
    - a hook in `~/Projects/dotfiles/claude/marketplace/ali-stack/hooks`;

@@ -28,6 +28,10 @@ description: Write a handoff so the next session continues this work. Use when t
 
    ## Decisions the user made
    - <decision and the reason, only those not in code or memory>
+
+   ## Decision log status (only when building from a decision log)
+   Log: <path>
+   - D1 done: <evidence> | D2 open: <what is left> | D3 failing: <shortest failing line>
    ```
 
 3. Write facts only. Do not paste logs or diffs. Name files as `path:line`.

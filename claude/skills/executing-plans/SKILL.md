@@ -34,6 +34,15 @@ After all tasks complete and verified:
 - Follow "Before you say a change is done" in the project CLAUDE.md
 - Do not commit or push unless the user asks
 
+## Decision log
+
+When the plan comes from a `grill` decision log, the log is the source of truth:
+
+- A choice that the log does not cover stops work on that part. Ask it as one question with a recommendation, add the answer to the log as a new decision, then continue. Never decide it silently, and never list it afterwards as "for you to confirm".
+- A change to an approved decision goes into the log first, with the date and the reason, before the code changes.
+- Put these two rules in every subagent brief, and ask each subagent to end its report with an `OPEN DECISIONS:` section (or `OPEN DECISIONS: none`). Ask the user each open decision before the next task starts.
+- Before you say the work is done, run each decision's acceptance check and report one line per decision (`D3 pass: screenshot at 360px dark`). A check at another width, theme or role than the log names does not count.
+
 ## When to Stop and Ask for Help
 
 **STOP executing immediately when:**

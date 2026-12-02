@@ -56,8 +56,10 @@ def main():
 
     message = (
         "SESSION LIMIT PASSED: " + "; ".join(reasons) + ". "
-        "Answer the current prompt only if it is a small follow-up. Otherwise, write a handoff "
-        "with the `handoff` skill and tell the user to start a new session."
+        "If this session is building from an approved plan or decision log, mention the limit in "
+        "one line, keep the plan's status current and continue. Otherwise, answer the current "
+        "prompt only if it is a small follow-up, or write a handoff with the `handoff` skill and "
+        "tell the user to start a new session."
     )
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": message}}))
 

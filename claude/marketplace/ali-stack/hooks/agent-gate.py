@@ -55,8 +55,8 @@ def main():
         return
     if not model:
         deny("Set `model` on every Agent call: haiku to find files, run tests or read logs; sonnet to read code or make scoped edits (use the worker agent); opus only for planning, debugging, review or design judgement.")
-    if model == "opus" and kind not in OPUS_TYPES and not OPUS_WORK.search(description) and not user_asked:
-        deny("Opus subagents are for planning, debugging an unknown cause, review or design judgement. Use sonnet (worker) or haiku (Explore) for this task, or name the opus-level work in the description.")
+    if model in ("opus", "fable") and kind not in OPUS_TYPES and not OPUS_WORK.search(description) and not user_asked:
+        deny("Opus and Fable subagents are for planning, debugging an unknown cause, review or design judgement. Use sonnet (worker) or haiku (Explore) for this task, or name the opus-level work in the description.")
     if not user_asked and launches_before(event.get("transcript_path"), event.get("tool_use_id")) >= MAX_AGENTS_PER_REQUEST:
         deny(f"Maximum {MAX_AGENTS_PER_REQUEST} subagents for one request. Do the rest yourself, or, only if the user asked for more agents, add `(user asked)` to the description.")
 

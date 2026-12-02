@@ -15,7 +15,7 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 **Context:** This should be run in a dedicated worktree (created by brainstorming skill).
 
-**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
+**Save plans to:** `docs/plans/<feature-name>.md (or the plans folder the project already uses), in the same file as the grill decision log when one exists`
 - (User preferences for plan location override this default)
 
 ## Scope Check
@@ -56,6 +56,8 @@ This structure informs the task decomposition. Each task should produce self-con
 
 **Tech Stack:** [Key technologies/libraries]
 
+**Decision log:** [path to the `grill` decision log, if one exists. Every task cites the decision IDs it delivers, and the plan adds no choice that the log does not hold.]
+
 ---
 ```
 
@@ -63,6 +65,8 @@ This structure informs the task decomposition. Each task should produce self-con
 
 ````markdown
 ### Task N: [Component Name]
+
+**Delivers:** [D2, D5 from the decision log, if there is one]
 
 **Files:**
 - Create: `exact/path/to/file.py`
@@ -120,7 +124,7 @@ After writing the complete plan:
 
 After saving the plan, offer execution choice:
 
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Two execution options:**
+**"Plan complete and saved to `docs/plans/<filename>.md`. Two execution options:**
 
 **1. Subagent-Driven (recommended)** - I dispatch a fresh subagent per task, review between tasks, fast iteration
 

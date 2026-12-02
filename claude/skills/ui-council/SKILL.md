@@ -56,6 +56,11 @@ so add `(user asked)` to every description.
 4. Project rules: `CLAUDE.md`, `AGENTS.md`, design-system docs (for example
    `.impeccable.md`, `.ai/rules`). Judges score against these rules, not
    against personal taste.
+5. Audience: who uses the app and why, from the project's docs (for example
+   the audience section of `.impeccable.md`, the README or the design-system
+   rules). Write one short persona for the newcomer judge in the state file:
+   who they are, what they want to do in the app, and what they already know.
+   If the docs do not say who the audience is, ask the user once.
 
 ## Before round 1
 
@@ -68,18 +73,31 @@ This file is the source of truth. A new session continues from it with
 
 ## Panel
 
-Each page gets 3 judges in each round. Each judge has one lens, and each judge
+Each page gets 4 judges in each round. Each judge has one lens, and each judge
 gives both a UI score and a UX score.
 
-1. **Visual craft**: hierarchy, typography, spacing rhythm, alignment, color
-   and token use, imagery, consistency with sibling pages and the design
-   system, light and dark themes.
-2. **Flow and states**: can the user finish the main task fast and without
-   doubt; empty, loading, error and success states; feedback after actions;
-   copy; navigation in and out; form behavior and validation.
-3. **Access and adaptation**: contrast, focus order and focus rings, keyboard
-   use, semantics and labels, hit areas, reduced motion, mobile 390px and
-   desktop 1440px, no horizontal scroll, perceived speed.
+1. **Newcomer**: a first-time user from the app's real audience, with the
+   persona from the state file. They know their own craft, not this app. They
+   judge only what they see and do in the browser, never the code: what the
+   page is for, what to do first, words or icons they do not understand, where
+   they hesitate or get lost, and whether they trust it enough to act. Their
+   evidence is a screenshot and the moment they got stuck.
+2. **Product designer and manager**: does the page do its job for the user
+   and for the product? The value is clear in the first seconds; the most
+   important action has the most weight; nothing on the page lacks a reason to
+   be there; nothing the user needs is missing; the page fits the flow before
+   and after it and the product's other pages. A finding that adds or removes
+   a feature, or changes copy or behaviour, is a product decision: the
+   orchestrator asks the user, and does not apply it on its own.
+3. **Visual craft and adaptation**: hierarchy, typography, spacing rhythm,
+   alignment, color and token use, imagery, consistency with sibling pages
+   and the design system, light and dark themes, mobile 390px and desktop
+   1440px, no horizontal scroll.
+4. **Flow, states and access**: can the user finish the main task fast and
+   without doubt; empty, loading, error and success states; feedback after
+   actions; form behavior and validation; contrast, focus order and focus
+   rings, keyboard use, semantics and labels, hit areas, reduced motion,
+   perceived speed.
 
 ## Score scale
 
@@ -103,6 +121,9 @@ not give them earlier scores. Fill in this template:
 
 ```
 You are a <lens> judge on a UI council for <page> at <url>.
+<For the newcomer judge only: You are <persona>. You have never used this app.
+Do not read the source code or the design rules. Score what you feel as a
+newcomer. Think aloud about what you expect at each step.>
 Read-only: do not edit project files, do not commit.
 Project design rules: <paths>. Score against these rules only.
 Settled decisions (do not deduct for these): <list from state file, or "none">.
@@ -114,14 +135,15 @@ Settled decisions (do not deduct for these): <list from state file, or "none">.
    (colorScheme). Also capture these states: <states>. Do the main task
    once: <task>. Look at every screenshot with the Read tool.
 3. Read the page component and its child components to find file:line
-   evidence.
+   evidence. The newcomer judge skips this step: it uses screenshots as its
+   evidence, and the orchestrator finds the files for its findings.
 4. Reply in 300 words or fewer, in this format only:
    UI: <score>  UX: <score>
    MUST-FIX: <issue> | <evidence> | <fix>   (one line each)
    NICE: <issue> | <evidence> | <fix>       (3 lines at most)
 ```
 
-Run at most 9 judges at the same time (3 pages). Start the next batch when
+Run at most 12 judges at the same time (3 pages). Start the next batch when
 one finishes.
 
 ## Each round
@@ -131,18 +153,23 @@ one finishes.
    finding that adds scope, conflicts with project rules, or is false. Write
    the reason in "Settled", so the next judges do not deduct for it again.
    Add one row per page to the scores table: the lowest UI and the lowest UX
-   score from the 3 judges.
+   score from the 4 judges.
 3. **Fix**: fix every accepted must-fix. Stay inside the page's UI and UX: no
    new features, no new dependencies, no redesign outside the design system.
    Follow the project rules for tests, build, browser checks and code review.
-   If a project rule sets a limit on its own loop (for example "stop after 3
-   review rounds"), that rule wins for that loop: stop and report to the user.
+   A change to copy, behaviour, rounding, data shown, or anything beyond the
+   look of the page is a product decision: ask the user one question with a
+   recommendation instead of letting a judge or worker decide it.
 4. **Re-judge**: the next round judges the failing pages, and also each passing
    page whose files changed in this round (regression check).
+5. **Show the user**: update the before/after Artifact with this round's
+   screenshots and changes, and post its link in one line. Do not wait for a
+   reply. A comment from the user overrides the judges: record it in
+   "Settled" and apply it in the next round.
 
 ## Passing
 
-A page passes when all 3 judges give UI 9.5 or more and UX 9.5 or more, and the
+A page passes when all 4 judges give UI 9.5 or more and UX 9.5 or more, and the
 big judge agrees after it looks at the desktop light and mobile dark
 screenshots. The big judge can block a pass, but it cannot raise a score.
 

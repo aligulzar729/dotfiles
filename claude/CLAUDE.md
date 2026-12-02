@@ -122,6 +122,9 @@ tokens of context were 54% of sessions and 95% of the main-session cost.
   - the user changes to a different task,
   - the user comes back after more than 1 hour idle (the prompt cache has
     expired, so a new session with a handoff costs less than a resume).
+  Exception: while building from an approved plan or decision log, the token
+  and prompt limits are a one-line warning, not a stop. Keep going and keep
+  the plan's status current. The idle and new-day limits still stop.
   Do not continue one session across days. Auto-compact is a backstop at 500k.
   The `session-limit` hook checks the token, prompt, idle and day limits and
   tells you when one is passed. Write the handoff with the `handoff` skill; the

@@ -39,5 +39,23 @@ if "NEW DAY" not in run("session-limit.py", {"transcript_path": transcript(day, 
 if run("session-limit.py", {"transcript_path": transcript(timedelta(minutes=5), now)}):
     failures.append("session-limit: fresh session")
 
+for model, description, denied in [
+    ("fable", "Fix the button", True),
+    ("fable", "judge the page", False),
+    ("opus", "Fix the button", True),
+    ("sonnet", "Fix the button", False),
+]:
+    event = {"tool_input": {"model": model, "description": description, "subagent_type": "worker"}, "transcript_path": transcript(now)}
+    if ("deny" in run("agent-gate.py", event)) != denied:
+        failures.append(f"agent-gate: {model} {description}")
+
+bad = Path(tempfile.mkstemp(suffix=".html")[1])
+bad.write_text("<p>x</p><script>const a = ;</script>")
+good = Path(tempfile.mkstemp(suffix=".html")[1])
+good.write_text("<p>x</p><script>window.claude?.use?.('db'); document.body.dataset.ok = '1'</script>")
+for page, denied in [(bad, True), (good, False)]:
+    if ("deny" in run("artifact-check.py", {"tool_input": {"file_path": str(page)}})) != denied:
+        failures.append(f"artifact-check: {page.name} denied={not denied}")
+
 print("\n".join(failures) or "ok")
 sys.exit(1 if failures else 0)

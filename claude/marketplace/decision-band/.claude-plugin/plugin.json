@@ -1,0 +1,10 @@
+{
+  "name": "decision-band",
+  "version": "0.1.0",
+  "description": "Shows the active decision log's progress and subagents' open decisions above the prompt.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Ali Gulzar"
+  },
+  "license": "MIT"
+}

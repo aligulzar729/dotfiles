@@ -3,4 +3,4 @@
 claude-plugins-official   anthropics/claude-plugins-official        laravel-boost,php-lsp,playwright
 laravel                   laravel/claude-code                       laravel-lsp
 impeccable                pbakaus/impeccable                        impeccable
-ali-stack                 ./claude/marketplace                      ali-stack
+ali-stack                 ./claude/marketplace                      ali-stack,decision-band

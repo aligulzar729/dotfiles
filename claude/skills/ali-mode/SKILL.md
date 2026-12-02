@@ -24,8 +24,8 @@ CLAUDE.md (global and project) and the user's request take precedence over this 
 
 ## Feature
 
-1. If the request leaves product choices open, use `brainstorming`. Ask the open decisions in one `AskUserQuestion` batch, and explain the trade-off for each.
-2. For 3 or more steps, use `writing-plans`. Put the plan in the final message before any tool call.
+1. Use `grill` before any code. It sweeps the code, rules, memory and docs, asks every open decision (visual ones as live options in an Artifact), and writes a numbered decision log. Skip it only when nothing is left to decide, and say why in one line.
+2. For 3 or more steps, use `writing-plans` on the decision log. Each task cites the decision IDs it delivers. Put the plan in the final message before any tool call.
 3. Do the steps yourself, or give each independent step to a `worker` subagent (model sonnet) with the exact files and the check to run. Use 3 subagents at most.
 4. Name the data shape before you write code. Reuse code in the repo before you write new code.
 5. Write a test for each behaviour change. Prefer an end-to-end test of the user flow. Add a property test for a round-trip, an invariant or idempotency. For a rewrite, diff the old and new output on the same inputs.
@@ -42,7 +42,7 @@ CLAUDE.md (global and project) and the user's request take precedence over this 
 
 ## UI
 
-1. Use `match-existing-ui`, and read the project's design-system rules.
+1. Use `match-existing-ui`, and read the project's design-system rules. For a new component, a new flow or any choice of look or placement, use `grill` first. A tweak that copies an existing pattern needs no grill.
 2. Make the change with the semantic tokens and the existing components.
 3. Run the `ui-consistency` skill on the changed lines. It checks the components, tokens, CSS placement and UI copy, and fixes what it finds.
 4. Check it in a real browser or simulator: desktop and phone width, in each theme that the project has. Use Playwright for scripted web checks.
