@@ -39,7 +39,7 @@ printf '\n'
 ui_info "Installed on request but not in any Brewfile:"
 printf '\n'
 for pkg in $undeclared; do
-  printf '    %-20s %s\n' "$pkg" "$(brew desc --eval-all "$pkg" 2>/dev/null | sed "s/^$pkg: //" | cut -c1-52)"
+  printf '    %-20s %s\n' "$pkg" "$(brew desc "$pkg" 2>/dev/null | sed 's/^[^:]*: //' | cut -c1-52)"
 done
 if [ "$UI_TTY" != 1 ]; then
   ui_info "run this from a terminal to adopt them"

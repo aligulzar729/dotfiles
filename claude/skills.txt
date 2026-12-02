@@ -24,13 +24,27 @@
 # local-only: stripe-best-practices
 # local-only: turnstile-spin
 
+# Hand copies on this machine of skills that the ui-ux-pro-max and impeccable
+# plugins already ship, so other machines get them from the plugins instead.
+# local-only: banner-design
+# local-only: brand
+# local-only: design
+# local-only: design-system
+# local-only: impeccable
+# local-only: slides
+# local-only: ui-styling
+# local-only: ui-ux-pro-max
+
 # install-anti-slop is vendored in claude/skills/ until the ESLint+Prettier port lands
 # upstream; after that PR merges, drop the vendored copy and use:
 #   dmmulroy/anti-slop  install-anti-slop
 
-jakubkrehel/skills                    better-accessibility,better-colors,better-layout,better-writing,break,explain-interface,variant
+jakubkrehel/skills                    better-accessibility,better-colors,better-interface,better-layout,better-typography,better-ui,better-writing,break,explain-interface,interface-review,variant
 builderio/skills                      read-the-damn-docs
 peterfox/agent-skills                 phpstan-developer
 marcelorodrigo/agent-skills           phpstan-fixer
 wendelladriel/eloquent-query-classes  eloquent-query-classes
 nutlope/hallmark                      hallmark
+addyosmani/agent-skills               code-review-and-quality,code-simplification,debugging-and-error-recovery,git-workflow-and-versioning,security-and-hardening
+vercel-labs/skills                    find-skills
+kunchenguid/lavish-axi                lavish
