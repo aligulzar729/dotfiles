@@ -104,6 +104,7 @@ Run the tests (`./vendor/bin/pest path/to/Test.php`), then check:
 - Livewire/Filament subjects go through `livewire()`, never `new`.
 - Repeated same-behaviour cases are one dataset with named keys; related expectations are chained.
 - Failure paths assert the absence of side effects. Cut anything that just re-tests the framework.
+- A list endpoint or a job has one query-count test, and a list or a count has a test that hidden, draft and removed rows are left out (see the `backend-performance` skill).
 - The feature and every affected file are fully covered by *meaningful* assertions; dead/unreachable code is removed and no live guard was deleted just to chase coverage.
 
 ## 7. Drive coverage up, then tidy the code

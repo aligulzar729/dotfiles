@@ -49,6 +49,29 @@ for model, description, denied in [
     if ("deny" in run("agent-gate.py", event)) != denied:
         failures.append(f"agent-gate: {model} {description}")
 
+def session(*messages):
+    path = Path(tempfile.mkstemp(suffix=".jsonl")[1])
+    path.write_text("\n".join(json.dumps(message) for message in messages))
+    return str(path)
+
+
+query = "return Post::query()->where('author_id', $id)->get();"
+empty = session({"type": "user", "message": {"content": "prompt"}})
+loaded = session({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Skill", "input": {"skill": "backend-performance"}}]}})
+denied_once = session({"type": "user", "message": {"content": [{"type": "tool_result", "is_error": True, "content": "[backend-gate] This edit writes backend code"}]}})
+for label, file_path, text, transcript_path, denied in [
+    ("query in a new session", "/app/app/Queries/PostQuery.php", query, empty, True),
+    ("migration in a new session", "/app/database/migrations/2026_01_01_create_posts.php", "<?php", empty, True),
+    ("skill already loaded", "/app/app/Queries/PostQuery.php", query, loaded, False),
+    ("second attempt after a deny", "/app/app/Queries/PostQuery.php", query, denied_once, False),
+    ("php file with no backend code", "/app/app/Support/Money.php", "return $a + $b;", empty, False),
+    ("test file", "/app/tests/Feature/PostTest.php", query, empty, False),
+    ("frontend file", "/app/resources/js/pages/feed.tsx", "items.where(x)", empty, False),
+]:
+    event = {"tool_input": {"file_path": file_path, "new_string": text}, "transcript_path": transcript_path}
+    if ("deny" in run("backend-gate.py", event)) != denied:
+        failures.append(f"backend-gate: {label}")
+
 bad = Path(tempfile.mkstemp(suffix=".html")[1])
 bad.write_text("<p>x</p><script>const a = ;</script>")
 good = Path(tempfile.mkstemp(suffix=".html")[1])

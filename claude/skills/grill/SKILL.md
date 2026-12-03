@@ -43,6 +43,7 @@ Do this before asking anything. Use up to 3 `Explore` subagents (model haiku) in
 2. Memory for this project, and earlier plans, specs and decision logs (`docs/plans`, `docs/specs`, `docs/superpowers`, ADRs).
 3. Sibling code: the components, endpoints, jobs or screens that already do something similar. Note the pattern each uses (where a toast appears, what a close button looks like, how a panel opens, how errors show). The default answer to any "how should it look or behave" question is "the same as <sibling>".
 4. Recent git history of the files the feature touches, including uncommitted changes from other sessions.
+5. For a feature with backend work, read the `backend-performance` skill. Record as facts the row count of each table the feature touches, how often the code runs, and the scopes that own the visibility rules. A production size that nobody knows is a question.
 
 Write the result as two lists:
 

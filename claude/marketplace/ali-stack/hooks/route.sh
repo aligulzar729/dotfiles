@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-context='Use the `ali-mode` skill and follow its playbook when a task touches more than one file, changes a signature that other files call, involves a design choice, or is a bug or performance issue with an unknown cause. For a question, a one-line edit or a contained one-file change with an obvious check, work directly. CLAUDE.md and the user'"'"'s request take precedence over the skill.'
+context='Use the `ali-mode` skill and follow its playbook when a task touches more than one file, changes a signature that other files call, involves a design choice, or is a bug or performance issue with an unknown cause. For a question, a one-line edit or a contained one-file change with an obvious check, work directly. Use the `backend-performance` skill before you write or change a database query, a migration, a cache call, a queue job or a list endpoint, even for a one-file change. CLAUDE.md and the user'"'"'s request take precedence over the skill.'
 
 stamp="$HOME/.claude/state/last-reflect"
 if [ ! -f "$stamp" ] || [ -n "$(find "$stamp" -mtime +6)" ]; then

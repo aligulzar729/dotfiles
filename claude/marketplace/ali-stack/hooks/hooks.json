@@ -22,6 +22,16 @@
         ]
       },
       {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${CLAUDE_PLUGIN_ROOT}/hooks/backend-gate.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "matcher": "Artifact",
         "hooks": [
           {

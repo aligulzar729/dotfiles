@@ -104,6 +104,7 @@ Expected: PASS
 - Complete code in plan (not "add validation")
 - Exact commands with expected output
 - Reference relevant skills with @ syntax
+- A task that writes a query, a scope, a migration, a cache call or a job names the `backend-performance` skill, the row count of each table it touches and the query count it must report
 - DRY, YAGNI, TDD, no commits unless the user asks
 
 ## Plan Review Loop

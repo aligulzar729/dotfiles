@@ -285,6 +285,7 @@ These techniques are part of systematic debugging and available in this director
 
 **Related skills:**
 - **writing-quality-pest-tests** - For creating failing test case (Phase 4, Step 1)
+- **backend-performance** - For a slow request, a timeout, high memory or a wrong count: measure with its script before you form a hypothesis, and load it before the fix touches a query, a scope or a cache call
 - **Project CLAUDE.md "Before you say a change is done"** - Verify fix worked before claiming success
 
 ## Real-World Impact

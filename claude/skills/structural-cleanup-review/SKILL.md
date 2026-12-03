@@ -91,6 +91,7 @@ Propose the smallest credible change that captures the win, and prefer a mechani
 ## Validation
 
 - For implement: run the relevant checks and report what you ran and the result. That means the tests around the touched files (or the suite), the type checker, and the linter or build. Because this is a refactor, existing tests should pass unchanged. If you had to change what a test expects, reconsider whether behavior actually moved.
+- For backend code (a query, a scope, a migration, a cache call or a job): load the `backend-performance` skill and apply its checks to the changed code. A refactor must not raise the query count.
 - For recommend or skip: name the checks that would be needed to land the change safely, for example which test files, and whether new tests are needed first to pin the current behavior before any migration.
 
 ## Output format

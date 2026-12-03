@@ -73,4 +73,5 @@ When the plan comes from a `grill` decision log, the log is the source of truth:
 
 **Required workflow skills:**
 - **writing-plans** - Creates the plan this skill executes
+- **backend-performance** - Load it before a task that writes a query, a scope, a migration, a cache call or a job, even when the plan does not name it
 - Project CLAUDE.md "Before you say a change is done" - Complete development after all tasks

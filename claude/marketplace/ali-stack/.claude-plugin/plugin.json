@@ -1,6 +1,6 @@
 {
   "name": "ali-stack",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Session limits, subagent gate, Artifact load check, handoff loading and task routing.",
   "author": {
     "name": "Ali Gulzar"
