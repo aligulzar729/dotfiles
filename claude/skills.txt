@@ -48,3 +48,8 @@ nutlope/hallmark                      hallmark
 addyosmani/agent-skills               code-review-and-quality,code-simplification,debugging-and-error-recovery,git-workflow-and-versioning,security-and-hardening
 vercel-labs/skills                    find-skills
 kunchenguid/lavish-axi                lavish
+# Named one by one because `dots doctor` and the prune step cannot expand "*".
+# The skills CLI skips 8 more whose SKILL.md frontmatter is invalid YAML upstream:
+# canvas-navigation, cursor-craft, data-formatting, hover-intent, liquid-glass,
+# list-motion, page-transitions, typography-details. Add them here once fixed.
+batuhankarasakal/skills               chart-motion,date-craft,dimensional-icons,drag-physics,editor-craft,focus-flow,interaction-states,line-illustrations,marquee-select,media-controls,perceived-speed,resizable-panels,smart-guides,surface-morph,table-behaviors,text-motion,toast-stack,ui-casing,ux-writing
