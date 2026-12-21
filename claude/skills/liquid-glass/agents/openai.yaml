@@ -1,0 +1,3 @@
+interface:
+  display_name: "Liquid glass"
+  short_description: "Glass that refracts what's behind it, lights its rim from the pointer, keeps its text at 4.5:1 and falls back cleanly"

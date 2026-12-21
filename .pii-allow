@@ -19,3 +19,7 @@ SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
 # copied into this file to silence them. Remove this line if the repo is ever
 # made public again.
 path:^claude/skills/job-hunt/references/
+
+# A retina image filename in a CSS image-set() example, in the vendored
+# cursor-craft skill. The guard reads it as an email address.
+pen@2x\.png

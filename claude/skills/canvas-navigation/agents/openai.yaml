@@ -1,0 +1,3 @@
+interface:
+  display_name: "Canvas navigation"
+  short_description: "Infinite canvases that pan, pinch and zoom to the cursor like a native app, with momentum, limits, fit, a minimap and crisp text"

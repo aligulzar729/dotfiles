@@ -1,0 +1,3 @@
+interface:
+  display_name: "Cursor craft"
+  short_description: "An adaptive pointer that morphs into buttons, text and tools, never lags, and leaves the system cursor where it matters"

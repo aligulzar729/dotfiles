@@ -1,0 +1,3 @@
+interface:
+  display_name: "Data formatting"
+  short_description: "Numbers, money, dates, sizes, plurals and names formatted per locale with Intl, never by hand"

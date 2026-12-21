@@ -1,0 +1,3 @@
+interface:
+  display_name: "Page transitions"
+  short_description: "Direction-aware View Transitions between routes, with chrome that stays put and shared elements that travel"
