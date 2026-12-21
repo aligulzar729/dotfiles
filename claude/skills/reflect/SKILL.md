@@ -13,7 +13,7 @@ description: Weekly review of how Claude Code was used. Runs a scan of the sessi
 
 2. Compare the numbers with the limits in `~/.claude/CLAUDE.md` (Usage section): 400k context, 40 prompts, one day per session, subagent model split, file-read rules.
 3. Find the user's corrections from the last 7 days: `grep` the session logs in `~/.claude/projects/*/` for prompts that start with "no", "wrong", "still", "again" or "I said". Read the lines around them. Group the corrections into classes. A class counts when it happened twice.
-   Also count the corrections that came after an approved decision log or plan (`docs/plans/*.md` with `Status: approved`). Sort them with these causes: built differently from the pick, a decision never asked, a misread request, a visual result not checked, an existing pattern ignored, scope, and a new idea from the user. Show the counts next to the last reflect's counts. A cause that does not go down names a `grill` checklist item to add or sharpen.
+   Also count the corrections that came after an approved decision log or plan (`docs/plans/*.md` with `Status: approved`). Sort them with these causes: built differently from the pick, a decision never asked, a misread request, a visual result not checked, an existing pattern ignored, scope, and a new idea from the user. Approved plans may be deleted after the build, so also look for the approval in the session logs. Show the counts next to the last reflect's counts, which are the last entry in `~/.claude/state/reflect-counts.md`. A cause that does not go down names a `grill` checklist item to add or sharpen.
 4. For each class, propose one edit, strongest first:
    - a check in the repo (lint, type, test): use `/correct`;
    - a hook in `~/Projects/dotfiles/claude/marketplace/ali-stack/hooks`;
@@ -26,7 +26,8 @@ description: Weekly review of how Claude Code was used. Runs a scan of the sessi
    - a `REVIEW.md` checklist item whose trigger path no longer exists in the repo;
    - a flaky or skipped test that a project `verify` skill still lists.
 7. Show the numbers and the proposals as one numbered list. Ask the user which to apply. Apply only the approved ones.
-8. Write the stamp so the hook stops the reminder:
+8. Append an entry to `~/.claude/state/reflect-counts.md`: the date, the number of days, the scan numbers, the count for each correction class and cause, and the proposals that were applied. Write "not counted" for a number you did not measure.
+9. Write the stamp so the hook stops the reminder:
 
    ```bash
    mkdir -p ~/.claude/state && touch ~/.claude/state/last-reflect

@@ -21,6 +21,7 @@ CLAUDE.md (global and project) and the user's request take precedence over this 
 | A page, a component, or a style change | UI |
 | "Check the PR", "get it green", review comments | PR |
 | "Clean this up", or after a fix that can repeat in other files | Cleanup |
+| "Prune the tests", duplicate or low-value tests, a slow suite | Cleanup, step 4 |
 
 ## Feature
 
@@ -59,9 +60,10 @@ CLAUDE.md (global and project) and the user's request take precedence over this 
 1. Use `apply-everywhere` to find the other places with the same pattern.
 2. Use `simplify` or `structural-cleanup-review` for the changed code.
 3. If agents repeat the same mistake, use `/correct` to turn it into a lint, a type or a test.
+4. To cut duplicate or low-value tests, use `prune-tests`. It scans PHP and JS/TS tests, proves each cut with an injected fault, and deletes nothing until the user approves.
 
 ## End of the task
 
-- Say what now works and how to see it. End with one line: `Verified: <tests, browser, ...>` or `Verified: none (reason)`.
+- Say what now works and how to see it. End with one line: `Verified: <tests, browser, ...>` or `Verified: none (reason)`. Then add the `Open:` and `Deploy:` lines from the Verification section of the global CLAUDE.md.
 - For a backend change, add the numbers that `backend-performance` asks for: queries per request, the time, the peak memory, and what changed from before.
 - If the session-limit hook fired, use `handoff`.

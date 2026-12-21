@@ -46,7 +46,8 @@ messages, docs, issues, PRs.
   full suite), say when it should finish. When it ends, lead with the result
   and what it changed, with numbers before and after.
 - If something is left open, end with one next action doable in under two
-  minutes. Nothing open: just stop.
+  minutes. Nothing open: just stop (after a
+  code change, still write the closing lines from Verification).
 - Finish the current issue first. A second issue goes at the end as one line,
   not woven into the answer.
 - After three failed fixes in a row, stop changing code. Name the check that
@@ -107,6 +108,12 @@ Adapted from the Claude Code team's article on verification
 - Run the cheap checks (tests, lint, types, build) before you say done or
   open a PR. Then end with one line saying how you verified the change:
   `Verified: tests, browser` or `Verified: none (reason)`.
+- After a code change, add two more lines, so the user does not have to ask:
+  - `Open: <what is left>` or `Open: none`. Check the request and the plan item
+    by item before you write `none`.
+  - `Deploy: <steps before and after the deploy>` or `Deploy: none`. Check for
+    migrations, new `.env` keys, config, queue workers, caches and one-off
+    commands in the diff.
 
 ## Usage
 

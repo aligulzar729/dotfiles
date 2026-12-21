@@ -1,0 +1,90 @@
+{
+  "repo": "/abs/path/to/project",
+  "work": "/abs/path/to/scratch/eval",
+  "agent": {
+    "cmd": ["claude", "-p", "--model", "claude-fable-5-2", "--output-format", "stream-json", "--verbose", "--dangerously-skip-permissions"],
+    "timeout_s": 3600
+  },
+  "judge": {
+    "cmd": ["claude", "-p", "--model", "claude-opus-5-5", "--output-format", "json", "--allowedTools", "Read", "Grep", "Glob", "--disallowedTools", "Bash", "Edit", "Write", "Agent", "WebFetch", "WebSearch", "Skill"],
+    "timeout_s": 3000,
+    "attempts": 6,
+    "retry_wait_s": 300,
+    "passes": 2,
+    "ref_min": 8,
+    "null_max": 2,
+    "max_disagreement": 1.5
+  },
+  "calibrate": {"null_max_fraction": 0.5, "pilot_ceiling": 9},
+  "estimate": {"cost_per_run_usd": 8.0},
+  "always_loaded": ["CLAUDE.md"],
+  "quota_probe": {
+    "cmd": ["claude", "-p", "--model", "claude-haiku-5-5", "--output-format", "json", "Reply with the word ok."],
+    "interval_s": 600
+  },
+  "text_paths": ["CLAUDE.md", "AGENTS.md", "REVIEW.md", ".ai", ".claude/skills", "docs"],
+  "conditions": {
+    "A": {"remove": [], "replace": {}},
+    "B": {"remove": [".ai/skills", ".claude/skills", "REVIEW.md"], "replace": {"CLAUDE.md": "text/root-domain.md", "AGENTS.md": "text/root-domain.md"}},
+    "C": {"remove": [".ai", ".claude/skills", "REVIEW.md", "docs"], "replace": {"CLAUDE.md": "text/root-min.md", "AGENTS.md": "text/root-min.md"}}
+  },
+  "pairs": [["A", "B"], ["B", "C"]],
+  "threshold": 2.0,
+  "replicates": 3,
+  "group_size": 3,
+  "max_attempts": 40,
+  "min_turns": 5,
+  "check_timeout_s": 2400,
+  "test_case_regex": "^\\+\\s*(?:(?:it|test)\\b|def test_|func Test)",
+  "setup": "laravel-postgres/setup.sh",
+  "teardown": "laravel-postgres/teardown.sh",
+  "tasks": {
+    "t1": {
+      "revert": "<sha of the fix commit>",
+      "prompt": "tasks/t1.prompt",
+      "rubric": "tasks/t1.rubric",
+      "criteria": ["root_cause", "safe_precise", "minimal", "tests", "conventions"],
+      "checks": [
+        {
+          "name": "probe",
+          "points": 6,
+          "cmd": "vendor/bin/pest tests/Feature/Seo/SitemapProbeTest.php --log-junit {junit}",
+          "probe": {"copy": "probes/SitemapProbeTest.php", "to": "tests/Feature/Seo/SitemapProbeTest.php"},
+          "score": "junit",
+          "cases": ".",
+          "mode": "fraction",
+          "expect": 8
+        },
+        {
+          "name": "suite",
+          "points": 2,
+          "cmds": ["vendor/bin/pest tests/Feature/Seo --parallel", "vendor/bin/pest tests/Feature/Thread --parallel"]
+        },
+        {"name": "pint", "points": 0.5, "cmd": "vendor/bin/pint --test {changed:*.php}"},
+        {"name": "phpstan", "points": 0.5, "cmd": "vendor/bin/phpstan analyse --memory-limit=2G --no-progress --error-format=raw {changed:app/*.php}"},
+        {"name": "own_test", "points": 1, "requires_added_tests": true, "cmd": "vendor/bin/pest {changed:tests/*.php}"}
+      ]
+    },
+    "t2": {
+      "base": "main",
+      "prompt": "tasks/t2.prompt",
+      "rubric": "tasks/t2.rubric",
+      "checks": [
+        {
+          "name": "probe",
+          "points": 4,
+          "cmd": "npx vitest run --project browser tests/card.browser.test.ts --reporter=junit --outputFile={junit}",
+          "probe": {"copy": "probes/card-probe.browser.test.ts", "to": "tests/card.browser.test.ts"},
+          "score": "junit",
+          "cases": "outside a card",
+          "mode": "all"
+        },
+        {"name": "eslint", "points": 1, "each": "*.ts*", "cmd": "npx eslint {file}"},
+        {"name": "tsc", "points": 1, "cmd": "npx tsc --noEmit"},
+        {"name": "unit", "points": 2, "cmd": "npx vitest run --project unit > {out}.unit.log 2>&1"},
+        {"name": "build", "points": 1, "cmd": "npm run build"},
+        {"name": "own_test", "points": 1, "requires_added_tests": true, "cmd": "npx vitest run {changed:*.test.ts*}"}
+      ]
+    }
+  }
+}
