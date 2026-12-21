@@ -182,6 +182,9 @@ _dr_claude_skills() {
   done
   while read -r repo list; do
     case "$repo" in ''|\#*) continue ;; esac
+    # A "*" entry names no skills, and unquoted it would glob the current
+    # directory into the declared list.
+    [ "$list" = "*" ] && continue
     local IFS=','
     for skill in $list; do declared="$declared $skill"; done
     unset IFS

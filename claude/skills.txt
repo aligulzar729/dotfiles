@@ -24,6 +24,9 @@
 # local-only: stripe-best-practices
 # local-only: turnstile-spin
 
+# Installed by hand for the treg MCP server on this machine.
+# local-only: treg
+
 # Hand copies on this machine of skills that the ui-ux-pro-max and impeccable
 # plugins already ship, so other machines get them from the plugins instead.
 # local-only: banner-design
@@ -48,7 +51,7 @@ nutlope/hallmark                      hallmark
 addyosmani/agent-skills               code-review-and-quality,code-simplification,debugging-and-error-recovery,git-workflow-and-versioning,security-and-hardening
 vercel-labs/skills                    find-skills
 kunchenguid/lavish-axi                lavish
-ibelick/skills                        *
+ibelick/skills                        baseline-ui,component-canvas,create-canvas,create-design-md,device-frames,extract-taste,filming-software,fixing-accessibility,fixing-metadata,fixing-motion-performance,improve-ui,photographing-software,session-reels,ui-skills-root
 # Named one by one because `dots doctor` and the prune step cannot expand "*".
 # The skills CLI skips 8 more whose SKILL.md frontmatter is invalid YAML upstream:
 # canvas-navigation, cursor-craft, data-formatting, hover-intent, liquid-glass,
